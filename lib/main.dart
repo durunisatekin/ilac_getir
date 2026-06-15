@@ -10,10 +10,8 @@ import 'screens/payment_page.dart';
 import 'screens/cart_page.dart';
 import 'screens/order_history_page.dart';
 import 'screens/splash_page.dart';
-import 'services/product_service.dart';
 
 void main() {
-  ProductService().fetchProducts();
   runApp(const MyApp());
 }
 

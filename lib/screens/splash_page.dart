@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import 'dashboard_page.dart';
@@ -14,6 +16,7 @@ class _SplashPageState extends State<SplashPage>
   late final AnimationController controller;
   late final Animation<double> scaleAnimation;
   late final Animation<double> fadeAnimation;
+  Timer? _navigationTimer;
 
   @override
   void initState() {
@@ -35,12 +38,10 @@ class _SplashPageState extends State<SplashPage>
     ).animate(CurvedAnimation(parent: controller, curve: Curves.easeIn));
 
     controller.forward();
-    goToHome();
+    _navigationTimer = Timer(const Duration(milliseconds: 2100), goToHome);
   }
 
-  Future<void> goToHome() async {
-    await Future.delayed(const Duration(milliseconds: 2100));
-
+  void goToHome() {
     if (!mounted) return;
 
     Navigator.pushReplacement(
@@ -51,6 +52,7 @@ class _SplashPageState extends State<SplashPage>
 
   @override
   void dispose() {
+    _navigationTimer?.cancel();
     controller.dispose();
     super.dispose();
   }
@@ -87,7 +89,7 @@ class _SplashPageState extends State<SplashPage>
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  "İlaç kapında",
+                  "Ilac kapinda",
                   style: TextStyle(color: Colors.white70, fontSize: 16),
                 ),
               ],

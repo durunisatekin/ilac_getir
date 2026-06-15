@@ -8,10 +8,10 @@ class ProductService {
     );
 
     if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      print(data);
-    } else {
-      print("Hata oluştu");
+      jsonDecode(response.body);
+      return;
     }
+
+    throw Exception("Urunler alinamadi: ${response.statusCode}");
   }
 }

@@ -90,7 +90,7 @@ class MedicineDetailPage extends StatelessWidget {
                 if (hasDiscount) ...[
                   const SizedBox(width: 10),
                   Text(
-                    "${originalPrice!.toStringAsFixed(2)} TL",
+                    "${originalPrice.toStringAsFixed(2)} TL",
                     style: const TextStyle(
                       color: Colors.black45,
                       decoration: TextDecoration.lineThrough,
@@ -104,7 +104,7 @@ class MedicineDetailPage extends StatelessWidget {
               const SizedBox(height: 8),
               _DiscountNotice(
                 discountPercent: discountPercent,
-                saving: originalPrice! - price,
+                saving: originalPrice - price,
               ),
             ],
             const SizedBox(height: 20),
